@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nexuswork-plugin-dingtalk
+  namespace: nexuswork
+  labels:
+    app: nexuswork-plugin-dingtalk
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nexuswork-plugin-dingtalk
+  template:
+    metadata:
+      labels:
+        app: nexuswork-plugin-dingtalk
+    spec:
+      containers:
+        - name: nexuswork-plugin-dingtalk
+          image: ghcr.io/nexuscube-technology/nexuswork-plugin-dingtalk:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: TZ
+              value: "Asia/Shanghai"
+            - name: PUBLIC_BASE_URL
+              value: "http://nexuswork-plugin-dingtalk.nexuswork.svc.cluster.local:8080"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nexuswork-plugin-dingtalk
+  namespace: nexuswork
+  labels:
+    app: nexuswork-plugin-dingtalk
+spec:
+  selector:
+    app: nexuswork-plugin-dingtalk
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
