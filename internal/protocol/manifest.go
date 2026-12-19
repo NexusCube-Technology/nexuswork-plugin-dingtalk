@@ -15,7 +15,7 @@ func BuildManifest(endpointURL string) Manifest {
 	}
 	return Manifest{
 		Key:           PluginKey,
-		DisplayName:   "钉钉群机器人通知",
+		DisplayName:   "钉钉",
 		Category:      "notification",
 		CategoryLabel: "消息通知",
 		Description:   "将待决策提醒、线上缺陷告警、发版上线喜报与人机接力事件实时推送至钉钉群，支持加签安全校验、交互卡片与 Markdown 排版、定向 @ 提醒、手动播报与受控 AI MCP 工具。",
